@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการปักตะกร้า TikTok Shop - พัฒนาโดย Muslim Yisamaeng</title>
+    <!-- Tailwind CSS for modern responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tiktokBlack: '#010101',
+                        tiktokCyan: '#00f2fe',
+                        tiktokPink: '#fe0979',
+                        tiktokDarkGray: '#121212',
+                        tiktokLightGray: '#f8f8f8',
+                    },
+                    fontFamily: {
+                        kanit: ['Kanit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+        }
+        /* Custom neon glowing effects */
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(254, 9, 121, 0.3);
+        }
+        /* Smooth scale animation on simulated screens */
+        .phone-mockup-inner {
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-tiktokLightGray text-gray-800 antialiased selection:bg-tiktokPink selection:text-white">
+
+    <!-- สติกกี้เนวิเกชันบาร์ (Sticky Header) -->
+    <nav class="sticky top-0 z-50 bg-tiktokBlack/95 text-white border-b border-gray-800 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- โลโก้แบรนด์ -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-tiktokPink to-tiktokCyan rounded-lg flex items-center justify-center shadow-lg transform hover:rotate-6 transition">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.59 4.23.95 1.2 2.27 2.04 3.74 2.4v3.91c-1.57-.08-3.11-.64-4.41-1.61-1.3-1-2.22-2.39-2.65-3.97v8.52c.07 1.77-.38 3.54-1.31 5.04s-2.31 2.68-3.95 3.39c-1.64.71-3.48.88-5.21.49-1.73-.39-3.29-1.32-4.47-2.67-1.18-1.35-1.84-3.08-1.88-4.88-.04-1.8.52-3.57 1.59-5.01 1.07-1.44 2.58-2.45 4.31-2.88 1.73-.43 3.56-.23 5.17.57V0c-.01.01.02.02.03.02z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-wider">TikTok<span class="text-tiktokCyan">Affiliate</span></span>
+                </div>
+
+                <!-- เมนูด้านบน (Desktop Navigation) -->
+                <div class="hidden md:flex space-x-1">
+                    <a href="#hero" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">หน้าแรก</a>
+                    <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">คืออะไร?</a>
+                    <a href="#checklist" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">เช็คความพร้อม</a>
+                    <a href="#simulator" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">จำลองปักตะกร้า</a>
+                    <a href="#calculator" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">คำนวณรายได้</a>
+                    <a href="#faq" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-tiktokCyan transition duration-200">คำถามยอดฮิต</a>
+                </div>
+
+                <!-- เมนูมือถือ (Mobile Menu Button) -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-tiktokCyan" aria-expanded="false">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- หน้าต่างย่อขยายสำหรับมือถือ (Mobile Menu) -->
+        <div class="hidden md:hidden bg-tiktokDarkGray border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#hero" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">หน้าแรก</a>
+                <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">คืออะไร?</a>
+                <a href="#checklist" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">เช็คความพร้อม</a>
+                <a href="#simulator" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">จำลองปักตะกร้า</a>
+                <a href="#calculator" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">คำนวณรายได้</a>
+                <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent hover:border-tiktokCyan hover:bg-gray-900 transition">คำถามยอดฮิต</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- หน้าแรก (Hero Section) -->
+    <header id="hero" class="relative overflow-hidden bg-tiktokBlack text-white py-20 lg:py-32 flex items-center">
+        <!-- แสงนีออนพื้นหลัง -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-tiktokCyan/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-tiktokPink/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-tiktokPink/20 text-tiktokPink border border-tiktokPink/30 uppercase tracking-widest animate-pulse">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 mr-1"></i> TikTok Shop Affiliate 2026
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none">
+                        คู่มือสร้างรายได้แบบ <br>
+                        <span class="bg-gradient-to-r from-tiktokCyan via-white to-tiktokPink bg-clip-text text-transparent">
+                            ปักตะกร้า TikTok
+                        </span>
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-xl mx-auto lg:mx-0">
+                        ไม่ต้องลงทุนสต็อกสินค้า ไม่ต้องแพ็คของจัดส่งเอง เพียงแค่ทำคลิปรีวิวแล้วปักหมุดสินค้า รับค่าคอมมิชชันง่ายๆ ได้ทันที!
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#simulator" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-tiktokPink to-tiktokCyan hover:opacity-90 transform hover:-translate-y-0.5 transition duration-200 shadow-lg">
+                            <i data-lucide="play-circle" class="w-5 h-5 mr-2"></i> ลองจำลองปักตะกร้า
+                        </a>
+                        <a href="#checklist" class="inline-flex items-center justify-center px-6 py-3 border border-gray-700 text-base font-medium rounded-full text-gray-300 hover:text-white hover:bg-gray-800 transition duration-200">
+                            ตรวจสอบสิทธิ์ของคุณ
+                        </a>
+                    </div>
+                </div>
+
+                <!-- รูปภาพประกอบ / ภาพหน้าปกจำลอง -->
+                <div class="relative mx-auto lg:mx-0 max-w-sm lg:max-w-md w-full">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-tiktokCyan/30 to-tiktokPink/30 rounded-3xl blur-2xl"></div>
+                    <div class="relative bg-tiktokDarkGray border border-gray-800 rounded-3xl p-6 shadow-2xl">
+                        <!-- แผงยอดขายจำลองเพื่อเพิ่มความน่าสนใจ -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            </div>
+                            <span class="text-xs text-gray-500">Live Analytics</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-tiktokBlack rounded-xl border border-gray-800 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-gray-400">ค่าคอมมิชชันสะสมวันนี้</p>
+                                    <p class="text-2xl font-semibold text-tiktokCyan">฿4,850.00</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-tiktokCyan/20 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-5 h-5 text-tiktokCyan"></i>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-tiktokBlack rounded-xl border border-gray-800 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-gray-400">ออเดอร์ที่สั่งซื้อผ่านลิงก์ของคุณ</p>
+                                    <p class="text-2xl font-semibold text-tiktokPink">98 รายการ</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-tiktokPink/20 flex items-center justify-center">
+                                    <i data-lucide="shopping-cart" class="w-5 h-5 text-tiktokPink"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-center">
+                            <span class="text-xs text-gray-500">พัฒนาโดยคุณ Muslim Yisamaeng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ส่วนที่ 1: คืออะไร? (About TikTok Affiliate) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    "การปักตะกร้า" คืออะไร? ทำไมทุกคนถึงทำกัน
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-tiktokPink to-tiktokCyan mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-lg text-gray-500">
+                    อธิบายหลักการทำงานของโมเดลธุรกิจที่เติบโตเร็วที่สุดบนโซเชียลมีเดียในประเทศไทย ณ ขณะนี้
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- การปักตะกร้าทำงานอย่างไร -->
+                <div class="bg-tiktokLightGray p-8 rounded-2xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                    <div class="w-12 h-12 rounded-xl bg-tiktokPink text-white flex items-center justify-center mb-6">
+                        <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">1. สร้างสรรค์คลิปรีวิว</h3>
+                    <p class="text-gray-600">
+                        คุณเพียงสร้างคลิปวิดีโอแนะนำสินค้า ความยาว 15 วินาทีขึ้นไป หรือทำการไลฟ์สดแสดงสินค้าที่ตนเองสนใจ
+                    </p>
+                </div>
+
+                <div class="bg-tiktokLightGray p-8 rounded-2xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                    <div class="w-12 h-12 rounded-xl bg-tiktokCyan text-tiktokBlack flex items-center justify-center mb-6">
+                        <i data-lucide="link" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">2. ปักตะกร้าพ่วงสินค้า</h3>
+                    <p class="text-gray-600">
+                        ดึงสินค้าจากร้านค้าต่างๆ มาร่วมปักเป็นลิงก์สีเหลือง (ตะกร้าเหลือง) ไว้ในคลิปหรือในหน้าโปรไฟล์ของคุณ
+                    </p>
+                </div>
+
+                <div class="bg-tiktokLightGray p-8 rounded-2xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                    <div class="w-12 h-12 rounded-xl bg-green-500 text-white flex items-center justify-center mb-6">
+                        <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">3. รับเงินค่าคอมมิชชัน</h3>
+                    <p class="text-gray-600">
+                        เมื่อผู้ชมเกิดการกดซื้อผ่านตะกร้าของคุณ ร้านค้าจะเป็นฝ่ายส่งของให้ลูกค้า ส่วนคุณรอรับเงินส่วนแบ่งสูงสุด 10% - 30%
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 2: ระบบตรวจสอบคุณสมบัติก่อนปักตะกร้า (Interactive Checklist) -->
+    <section id="checklist" class="py-20 bg-tiktokLightGray">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
+                <div class="text-center mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tiktokCyan/10 text-teal-600 border border-tiktokCyan/20 uppercase tracking-wider">
+                        Interactive Prep
+                    </span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2">คุณพร้อมปักตะกร้าหรือยัง?</h2>
+                    <p class="text-gray-500 mt-1">ทำเครื่องหมายถูกตามเช็คลิสต์ด้านล่างเพื่อตรวจสอบความพร้อมแบบเป็นทางการ</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- ข้อที่ 1 -->
+                    <div class="flex items-start p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="toggleChecklist(1)">
+                        <div class="flex items-center h-5 mt-1">
+                            <input id="check-1" type="checkbox" class="w-5 h-5 text-tiktokPink border-gray-300 rounded focus:ring-tiktokPink transition cursor-pointer">
+                        </div>
+                        <div class="ml-4">
+                            <label for="check-1" class="font-medium text-gray-900 cursor-pointer block text-lg">มีผู้ติดตามครบ 1,000 คน หรือผูกกับ Seller App แล้ว</summary>
+                            <p class="text-sm text-gray-500">หากผู้ติดตามไม่ครบ 1,000 คน สามารถดาวน์โหลดแอป TikTok Seller มาผูกเป็นบัญชีทางการ (Official) เพื่อปักตะกร้าแบบไม่ต้องมีผู้ติดตามได้ทันที</p>
+                        </div>
+                    </div>
+                    <!-- ข้อที่ 2 -->
+                    <div class="flex items-start p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="toggleChecklist(2)">
+                        <div class="flex items-center h-5 mt-1">
+                            <input id="check-2" type="checkbox" class="w-5 h-5 text-tiktokPink border-gray-300 rounded focus:ring-tiktokPink transition cursor-pointer">
+                        </div>
+                        <div class="ml-4">
+                            <label for="check-2" class="font-medium text-gray-900 cursor-pointer block text-lg">เป็นบัญชีประเภทส่วนบุคคล (Personal Account)</summary>
+                            <p class="text-sm text-gray-500">บัญชีที่จะทำ Affiliate ควรสลับเป็นบัญชีธรรมดาเพื่อไม่ให้จำกัดสิทธิ์ในการใช้เพลงกระแสหลักที่กำลังฮิตในการปักตะกร้า</p>
+                        </div>
+                    </div>
+                    <!-- ข้อที่ 3 -->
+                    <div class="flex items-start p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="toggleChecklist(3)">
+                        <div class="flex items-center h-5 mt-1">
+                            <input id="check-3" type="checkbox" class="w-5 h-5 text-tiktokPink border-gray-300 rounded focus:ring-tiktokPink transition cursor-pointer">
+                        </div>
+                        <div class="ml-4">
+                            <label for="check-3" class="font-medium text-gray-900 cursor-pointer block text-lg">มีบัญชีธนาคารและบัตรประชาชนพร้อม</summary>
+                            <p class="text-sm text-gray-500">ใช้ยืนยันตัวตนในขั้นตอนการรับผลประโยชน์ (ชื่อตรงกับบัญชีที่ลงทะเบียน TikTok Creator Marketplace)</p>
+                        </div>
+                    </div>
+                    <!-- ข้อที่ 4 -->
+                    <div class="flex items-start p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="toggleChecklist(4)">
+                        <div class="flex items-center h-5 mt-1">
+                            <input id="check-4" type="checkbox" class="w-5 h-5 text-tiktokPink border-gray-300 rounded focus:ring-tiktokPink transition cursor-pointer">
+                        </div>
+                        <div class="ml-4">
+                            <label for="check-4" class="font-medium text-gray-900 cursor-pointer block text-lg">มีไอเดียทำวิดีโอที่ดึงดูดใจ</summary>
+                            <p class="text-sm text-gray-500">เตรียมคอนเซปต์รีวิวสินค้าที่เน้นการแก้ปัญหาให้คนดู เพื่อเพิ่มเปอร์เซ็นต์การกดตะกร้า</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แสดงผลลัพธ์จากเช็คลิสต์ -->
+                <div class="mt-8 p-6 bg-tiktokBlack text-white rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="text-sm text-gray-400">ระดับความพร้อมของบัญชีคุณ</p>
+                        <h3 id="checklist-result-text" class="text-xl font-bold text-tiktokCyan">กำลังดำเนินการตรวจสอบ (0/4)</h3>
+                    </div>
+                    <div class="w-full sm:w-1/3">
+                        <div class="w-full bg-gray-800 rounded-full h-4 overflow-hidden">
+                            <div id="checklist-progress-bar" class="bg-gradient-to-r from-tiktokCyan to-tiktokPink h-4 w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 3: ระบบจำลองโทรศัพท์มือถือปักตะกร้าจริง (Interactive Simulator) -->
+    <section id="simulator" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tiktokPink/10 text-tiktokPink border border-tiktokPink/20 uppercase tracking-wider">
+                    Interactive Simulator
+                </span>
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mt-2">
+                    คู่มือแบบลงมือทำ: สเต็ปการปักตะกร้า
+                </h2>
+                <p class="mt-4 text-lg text-gray-500">
+                    ทดลองคลิกกดปุ่มทำตามสเต็ปบนโทรศัพท์มือถือจำลองด้านล่างนี้ไปทีละขั้นตอน เพื่อเรียนรู้วิธีการทำงานจริงในแอปฯ
+                </p>
+            </div>
+
+            <!-- กล่องโครงสร้างจำลองหน้าจอมือถือ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- อธิบายสเต็ปการทำ (Left) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <button onclick="setSimStep(1)" id="step-btn-1" class="w-full text-left p-5 rounded-2xl border-2 border-tiktokPink bg-white shadow-md transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-tiktokPink text-white font-bold flex items-center justify-center">1</span>
+                            <h4 class="font-semibold text-lg text-gray-900">ค้นหาสินค้าเพื่อเพิ่มเข้าตะกร้า</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm mt-2 ml-11">เข้าหน้าเครื่องมือผู้สร้าง เลือกสินค้าที่คุณถูกใจและมีค่าคอมมิชชันสูงๆ กด "เพิ่ม"</p>
+                    </button>
+
+                    <button onclick="setSimStep(2)" id="step-btn-2" class="w-full text-left p-5 rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-gray-300 text-gray-700 font-bold flex items-center justify-center">2</span>
+                            <h4 class="font-semibold text-lg text-gray-800">กดปุ่มเพิ่มลิงก์ในวิดีโอ</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm mt-2 ml-11">ระหว่างที่อัปโหลดคลิป ในหน้าก่อนส่งโพสต์ให้กดหาตัวเลือก "ลิงก์" เพื่อเตรียมปักหมุดสินค้า</p>
+                    </button>
+
+                    <button onclick="setSimStep(3)" id="step-btn-3" class="w-full text-left p-5 rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-gray-300 text-gray-700 font-bold flex items-center justify-center">3</span>
+                            <h4 class="font-semibold text-lg text-gray-800">เลือกสินค้าและตั้งชื่อแสดงแทน</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm mt-2 ml-11">เลือกสินค้าที่คุณดึงไว้ในตะกร้ามาก่อนหน้า ตั้งชื่อให้กระชับดึงดูดใจแล้วกด "เพิ่มลงในวิดีโอ"</p>
+                    </button>
+
+                    <button onclick="setSimStep(4)" id="step-btn-4" class="w-full text-left p-5 rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-gray-300 text-gray-700 font-bold flex items-center justify-center">4</span>
+                            <h4 class="font-semibold text-lg text-gray-800">แชร์โพสต์และเริ่มดูตะกร้าสีเหลือง</h4>
+                        </div>
+                        <p class="text-gray-500 text-sm mt-2 ml-11">กดส่งโพสต์คลิป ทันทีที่โพสต์เสร็จตะกร้าสินค้าสีเหลืองจะปรากฏขึ้นเพื่อรับยอดออเดอร์ทันที</p>
+                    </button>
+                </div>
+
+                <!-- หน้าจอมือถือจำลอง Interactive (Right) -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="relative w-80 h-[640px] bg-tiktokBlack rounded-[40px] shadow-2xl border-[10px] border-gray-800 overflow-hidden neon-border-cyan">
+                        <!-- กล้องรอยบากเกาะไดนามิกไอแลนด์ด้านบน -->
+                        <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-full z-40 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 bg-gray-900 rounded-full ml-12"></div>
+                        </div>
+
+                        <!-- หน้าจอมือถือ - ส่วนเนื้อหาจำลอง (Dynamic Phone Screen) -->
+                        <div id="simulator-screen" class="relative w-full h-full text-white flex flex-col justify-between p-4 pt-10">
+                            
+                            <!-- หน้าจำลองที่ 1: ตลาดสินค้า -->
+                            <div id="screen-content-1" class="flex flex-col h-full justify-between">
+                                <div class="bg-gray-900/90 rounded-2xl p-4 border border-gray-800 mt-2">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-xs text-tiktokCyan font-semibold">ตลาดสินค้า Affiliate</span>
+                                        <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="bg-tiktokBlack p-2.5 rounded-xl border border-gray-800 flex gap-3 items-center">
+                                            <div class="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="smartphone" class="w-6 h-6 text-tiktokCyan"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-xs font-semibold">ขาตั้งกล้องอัจฉริยะ 360°</p>
+                                                <p class="text-[10px] text-green-400">ค่าคอมมิชชัน: ฿150/ชิ้น</p>
+                                            </div>
+                                            <button onclick="addSimProduct()" id="sim-add-btn" class="text-[11px] font-bold bg-tiktokPink px-2.5 py-1 rounded-full text-white transition hover:scale-105">
+                                                + เพิ่ม
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-950 p-3 rounded-2xl border border-gray-800/80 mb-2">
+                                    <p class="text-xs text-gray-400 text-center">คลิกปุ่ม <strong class="text-tiktokPink font-bold">"+ เพิ่ม"</strong> ในโทรศัพท์จำลอง เพื่อดำเนินการต่อ</p>
+                                </div>
+                            </div>
+
+                            <!-- หน้าจำลองที่ 2: กดเลือกช่องลิงก์ -->
+                            <div id="screen-content-2" class="hidden flex flex-col h-full justify-between">
+                                <div class="bg-gray-900/90 rounded-2xl p-4 border border-gray-800 mt-2">
+                                    <h4 class="text-xs font-semibold mb-3 border-b border-gray-800 pb-2">ขั้นตอนโพสต์วิดีโอ</h4>
+                                    <div class="space-y-2">
+                                        <div class="p-2.5 bg-tiktokBlack rounded-lg text-xs flex justify-between items-center">
+                                            <span class="text-gray-400">ระบุรายละเอียด...</span>
+                                            <span class="text-[10px] text-gray-500">0/2000</span>
+                                        </div>
+                                        <div class="p-2.5 bg-tiktokBlack rounded-lg text-xs flex justify-between items-center">
+                                            <span>แท็กผู้คน</span>
+                                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+                                        </div>
+                                        <!-- จุดโฟกัสสเต็ปนี้ -->
+                                        <button onclick="clickAddLinkSim()" id="sim-add-link" class="p-2.5 bg-tiktokBlack rounded-lg text-xs flex justify-between items-center w-full border border-tiktokCyan animate-bounce">
+                                            <div class="flex items-center space-x-2 text-tiktokCyan">
+                                                <i data-lucide="link" class="w-4 h-4"></i>
+                                                <span class="font-semibold">ลิงก์ / สินค้า</span>
+                                            </div>
+                                            <span class="bg-tiktokCyan text-tiktokBlack font-bold text-[9px] px-2 py-0.5 rounded-full">กดที่นี่</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-950 p-3 rounded-2xl border border-gray-800/80 mb-2">
+                                    <p class="text-xs text-gray-400 text-center">คลิกเมนู <strong class="text-tiktokCyan font-bold">"ลิงก์ / สินค้า"</strong> บนหน้าจอมือถือจำลอง</p>
+                                </div>
+                            </div>
+
+                            <!-- หน้าจำลองที่ 3: เลือกสินค้าและตั้งชื่อแสดงแทน -->
+                            <div id="screen-content-3" class="hidden flex flex-col h-full justify-between">
+                                <div class="bg-gray-900/90 rounded-2xl p-4 border border-gray-800 mt-2">
+                                    <h4 class="text-xs font-semibold mb-3">เลือกสินค้าที่ต้องการปักหมุด</h4>
+                                    <div class="space-y-3">
+                                        <div class="p-2.5 bg-tiktokBlack rounded-xl border border-gray-800 flex justify-between items-center">
+                                            <div class="flex items-center space-x-2">
+                                                <div class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center">
+                                                    <i data-lucide="smartphone" class="w-4 h-4 text-tiktokCyan"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-[11px] font-semibold">ขาตั้งกล้องอัจฉริยะ 360°</p>
+                                                    <p class="text-[9px] text-gray-400">ราคา: ฿750</p>
+                                                </div>
+                                            </div>
+                                            <button onclick="confirmProductSim()" class="text-[10px] bg-gradient-to-r from-tiktokPink to-tiktokCyan text-white px-3 py-1 rounded-full font-bold">
+                                                ปักตะกร้านี้
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-950 p-3 rounded-2xl border border-gray-800/80 mb-2">
+                                    <p class="text-xs text-gray-400 text-center">คลิกปุ่ม <strong class="text-tiktokCyan font-bold">"ปักตะกร้านี้"</strong> ในหน้าจอจำลอง</p>
+                                </div>
+                            </div>
+
+                            <!-- หน้าจำลองที่ 4: แสดงผลลัพธ์ตะกร้าสีเหลือง -->
+                            <div id="screen-content-4" class="hidden flex flex-col h-full justify-between relative">
+                                <!-- จำลองวิดีโอ TikTok ในพื้นหลัง -->
+                                <div class="absolute inset-0 z-0 bg-gradient-to-b from-gray-900 via-gray-800 to-tiktokBlack rounded-2xl flex items-center justify-center opacity-80">
+                                    <i data-lucide="video" class="w-16 h-16 text-gray-600/30 animate-pulse"></i>
+                                </div>
+                                
+                                <div class="relative z-10 flex flex-col h-full justify-between p-2">
+                                    <!-- ด้านบน: แท็บวิดีโอแนะนำ -->
+                                    <div class="flex justify-between items-center text-xs text-gray-300 mt-2">
+                                        <span>กำลังติดตาม</span>
+                                        <span class="font-bold border-b-2 border-white pb-1">สำหรับคุณ</span>
+                                        <i data-lucide="search" class="w-4 h-4"></i>
+                                    </div>
+
+                                    <!-- ด้านข้างขวา: เมนูหัวใจ/คอมเมนต์จำลอง -->
+                                    <div class="absolute right-2 top-1/3 flex flex-col space-y-4 items-center z-20">
+                                        <div class="flex flex-col items-center">
+                                            <div class="w-10 h-10 bg-gray-900/80 rounded-full flex items-center justify-center text-tiktokPink border border-gray-800">
+                                                <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                                            </div>
+                                            <span class="text-[10px] mt-1">1.2M</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="w-10 h-10 bg-gray-900/80 rounded-full flex items-center justify-center text-white border border-gray-800">
+                                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                            </div>
+                                            <span class="text-[10px] mt-1">4.5K</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- ด้านล่าง: แถบปักตะกร้าสีเหลืองที่โพสต์สำเร็จแล้ว -->
+                                    <div class="mt-auto space-y-2 z-10">
+                                        <!-- แถบปักตะกร้าสินค้าสีเหลืองเด่นสง่า -->
+                                        <div class="p-2.5 bg-white text-tiktokBlack rounded-lg flex items-center justify-between shadow-xl animate-bounce">
+                                            <div class="flex items-center space-x-2">
+                                                <div class="w-8 h-8 bg-amber-500 rounded flex items-center justify-center text-white">
+                                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-white"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-[10px] font-bold text-gray-900">รับส่วนลด: ขาตั้งกล้องอัจฉริยะ 360°</p>
+                                                    <p class="text-[9px] text-tiktokPink font-semibold">พิเศษ: ฿750.00 (ส่งฟรี)</p>
+                                                </div>
+                                            </div>
+                                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+                                        </div>
+
+                                        <!-- คำอธิบายช่องผู้ผลิต -->
+                                        <div class="text-xs">
+                                            <p class="font-bold">@Review_Hero_2026</p>
+                                            <p class="text-[10px] text-gray-300">นี่คือขาตั้งกล้องที่ตอบโจทย์ครีเอเตอร์ที่สุด ปรับหมุนตามตัวเราได้เลย แนะนำครับ! #รีวิวขาตั้งกล้อง #TikTokShop</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="z-20 bg-emerald-500/90 text-white p-2.5 rounded-xl border border-emerald-400 text-center mb-1 text-xs font-semibold">
+                                    🎉 สำเร็จ! ตะกร้าเหลืองทำงานแล้ว
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 4: โปรแกรมคำนวณรายได้จำลอง (Affiliate Income Calculator) -->
+    <section id="calculator" class="py-20 bg-tiktokLightGray">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-tiktokDarkGray text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-tiktokCyan/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-tiktokPink/10 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tiktokCyan/20 text-tiktokCyan border border-tiktokCyan/30 uppercase tracking-wider">
+                            Interactive Calculator
+                        </span>
+                        <h2 class="text-3xl font-extrabold text-white sm:text-4xl mt-2">
+                            ลองคำนวณรายได้จำลองของคุณ
+                        </h2>
+                        <p class="mt-3 text-gray-400">
+                            ปรับเปลี่ยนพารามิเตอร์ด้านล่างเพื่อประเมินค่าคอมมิชชันต่อวิดีโอที่คุณสามารถทำได้จริง
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <!-- แผงเลื่อนปรับค่า (Input Controls) -->
+                        <div class="space-y-6">
+                            <!-- ข้อที่ 1: ยอดวิวโดยเฉลี่ย -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-medium text-gray-300">คาดการณ์จำนวนยอดวิววิดีโอของคุณ</label>
+                                    <span id="views-val-label" class="text-tiktokCyan font-bold text-lg">10,000 วิว</span>
+                                </div>
+                                <input type="range" id="input-views" min="1000" max="1000000" step="1000" value="10000" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-tiktokCyan" oninput="calculateAffiliateIncome()">
+                                <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+                                    <span>1,000 วิว</span>
+                                    <span>500,000 วิว</span>
+                                    <span>1,000,000 วิว</span>
+                                </div>
+                            </div>
+
+                            <!-- ข้อที่ 2: อัตราการกดซื้อ (Conversion Rate) -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-medium text-gray-300">อัตราการสั่งซื้อสำเร็จ (Conversion Rate)</label>
+                                    <span id="conversion-val-label" class="text-tiktokCyan font-bold text-lg">1.5%</span>
+                                </div>
+                                <input type="range" id="input-conversion" min="0.1" max="10" step="0.1" value="1.5" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-tiktokCyan" oninput="calculateAffiliateIncome()">
+                                <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+                                    <span>0.1% (ปานกลาง)</span>
+                                    <span>5% (สูงมาก)</span>
+                                    <span>10% (ขั้นโปร)</span>
+                                </div>
+                            </div>
+
+                            <!-- ข้อที่ 3: ราคาสินค้าเฉลี่ย -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-medium text-gray-300">ราคาสินค้าเฉลี่ยในตะกร้า</label>
+                                    <span id="price-val-label" class="text-tiktokPink font-bold text-lg">฿350</span>
+                                </div>
+                                <input type="range" id="input-price" min="50" max="5000" step="50" value="350" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-tiktokPink" oninput="calculateAffiliateIncome()">
+                                <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+                                    <span>฿50</span>
+                                    <span>฿2,500</span>
+                                    <span>฿5,000</span>
+                                </div>
+                            </div>
+
+                            <!-- ข้อที่ 4: ส่วนแบ่งเปอร์เซ็นต์ค่าคอมมิชชัน -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-medium text-gray-300">เปอร์เซ็นต์ค่าคอมมิชชัน (Commission Rate)</label>
+                                    <span id="commission-val-label" class="text-tiktokPink font-bold text-lg">10%</span>
+                                </div>
+                                <input type="range" id="input-commission" min="1" max="50" step="1" value="10" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-tiktokPink" oninput="calculateAffiliateIncome()">
+                                <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+                                    <span>1%</span>
+                                    <span>25%</span>
+                                    <span>50% (ระดับแบรนด์แจกหนัก)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ผลลัพธ์แสดงผลการคำนวณ (Output Screen) -->
+                        <div class="p-8 bg-tiktokBlack rounded-3xl border border-gray-800 text-center space-y-6">
+                            <h4 class="text-sm uppercase tracking-widest text-gray-400">ประเมินรายได้ต่อ 1 วิดีโอ</h4>
+                            
+                            <div class="space-y-1">
+                                <span class="text-xs text-gray-500">จำนวนออเดอร์ที่สั่งซื้อจริง</span>
+                                <p id="calc-result-orders" class="text-3xl font-bold text-white">150 ออเดอร์</p>
+                            </div>
+
+                            <div class="space-y-1 py-4 border-t border-b border-gray-800/80">
+                                <span class="text-xs text-tiktokCyan font-semibold">รายได้ค่าคอมมิชชันของคุณ</span>
+                                <p id="calc-result-income" class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-tiktokCyan to-tiktokPink">฿5,250.00</p>
+                            </div>
+
+                            <p class="text-xs text-gray-500">
+                                *ผลการประเมินนี้อ้างอิงจากแบบจำลองทางสถิติ ตัวเลขที่เกิดขึ้นจริงอาจขึ้นอยู่กับคุณภาพของคลิปวิดีโอ การมีส่วนร่วม และกลยุทธ์ของคุณ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 5: คลังความรู้ & คำถามพบบ่อย (Searchable & Toggleable FAQs) -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tiktokCyan/10 text-teal-600 border border-tiktokCyan/20 uppercase tracking-wider">
+                    F.A.Q. Search
+                </span>
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mt-2">
+                    คำถามยอดฮิตและวิธีแก้ปัญหา
+                </h2>
+                <p class="mt-3 text-gray-500 text-lg">
+                    หากคุณพบปัญหาหรือข้อสงสัยระหว่างเริ่มต้นทำนายหน้าปักตะกร้า ลองค้นหาวิธีแก้ปัญหาที่นี่ได้เลย
+                </p>
+            </div>
+
+            <!-- กล่องค้นหา (Search Box) -->
+            <div class="relative max-w-md mx-auto mb-10">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+                </div>
+                <input type="text" id="faq-search" class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-full bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-tiktokCyan focus:border-transparent text-sm shadow-sm transition" placeholder="พิมพ์คำค้นหา เช่น ยอดผู้ติดตาม, ไม่เห็นตะกร้า, ค่าคอม..." oninput="filterFAQs()">
+            </div>
+
+            <!-- รายการคำถามคำตอบ (Accordion) -->
+            <div id="faq-list" class="space-y-4">
+                
+                <!-- คำถามข้อที่ 1 -->
+                <div class="faq-item bg-tiktokLightGray rounded-2xl border border-gray-200 overflow-hidden transition duration-200">
+                    <button class="faq-toggle w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-gray-900 text-lg faq-question">ผู้ติดตามไม่ครบ 1,000 คน จะปักตะกร้าได้อย่างไร?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-white/50 border-t border-transparent px-6">
+                        <div class="py-4 text-gray-600">
+                            คุณสามารถดาวน์โหลดแอปพลิเคชัน <strong>TikTok Seller</strong> มาสมัครใช้งาน จากนั้นไปที่การตั้งค่าบัญชี และเชื่อมโยงบัญชี TikTok ปัจจุบันของคุณเป็น "บัญชีการตลาด" หรือ "บัญชีทางการ" ซึ่งจะได้รับการยกเว้นเกณฑ์ผู้ติดตามขั้นต่ำ 1,000 คนทันที
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามข้อที่ 2 -->
+                <div class="faq-item bg-tiktokLightGray rounded-2xl border border-gray-200 overflow-hidden transition duration-200">
+                    <button class="faq-toggle w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-gray-900 text-lg faq-question">ทำไมถึงไม่เห็นตะกร้าสินค้าสีเหลืองในคลิปหลังโพสต์เสร็จ?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-white/50 border-t border-transparent px-6">
+                        <div class="py-4 text-gray-600">
+                            ปัญหานี้มักจะเกิดจากความเข้าใจสับสนของบัญชีธุรกิจ หรือสินค้าเหล่านั้นอาจจะถูกลบหรือระงับชั่วคราวโดยผู้จัดจำหน่ายหลัก กรุณาตรวจสอบให้แน่ใจว่าสินค้าอยู่ในสถานะพร้อมขาย และบัญชีของคุณไม่ได้ถูกจำกัดสิทธิ์จากการละเมิดกฎชุมชน
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามข้อที่ 3 -->
+                <div class="faq-item bg-tiktokLightGray rounded-2xl border border-gray-200 overflow-hidden transition duration-200">
+                    <button class="faq-toggle w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-gray-900 text-lg faq-question">ถอนเงินค่าคอมมิชชันได้หลังจากผ่านไปกี่วัน?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-white/50 border-t border-transparent px-6">
+                        <div class="py-4 text-gray-600">
+                            ยอดผลตอบแทนจะอัปเดตและสามารถทำการโอนถอนได้ภายหลังจากขั้นตอนการจัดส่งสินค้าและผู้ซื้อกดยืนยันรับพัสดุเรียบร้อยแล้ว โดยปกติระบบของ TikTok Shop จะกักเงินไว้เพื่อความปลอดภัยประมาณ 7 - 14 วันหลังการส่งมอบสำเร็จเพื่อรองรับกรณีลูกค้าขอคืนสินค้า
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามข้อที่ 4 -->
+                <div class="faq-item bg-tiktokLightGray rounded-2xl border border-gray-200 overflow-hidden transition duration-200">
+                    <button class="faq-toggle w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-semibold text-gray-900 text-lg faq-question">ทำไมปักตะกร้าแล้วใช้เสียงเพลงกระแสหลักไม่ได้?</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-white/50 border-t border-transparent px-6">
+                        <div class="py-4 text-gray-600">
+                            คลิปวิดีโอที่มีการปักตะกร้าโฆษณาขายสินค้าจะถูกมองว่าเป็นเนื้อหาเชิงพาณิชย์โดยระบบของ TikTok ดังนั้นจึงถูกจำกัดการใช้เสียงเพลงที่ไม่มีลิขสิทธิ์เชิงพาณิชย์ หากระบบแจ้งเตือนให้ใช้เฉพาะเพลงเชิงพาณิชย์ ควรค้นหาเพลงฮิตในแถบ "เชิงพาณิชย์" เพื่อไม่ให้เสียงถูกปิดในภายหลัง
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ข้อความหากค้นหาไม่เจอคำถาม -->
+            <div id="no-faq" class="hidden text-center py-8 text-gray-500">
+                <p>ไม่พบผลลัพธ์คำค้นหาที่คุณต้องการ ลองเปลี่ยนคีย์เวิร์ดดูใหม่อีกครั้ง</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนแนะนำตัวผู้พัฒนาพิเศษ (Developer Profile Feature) -->
+    <section class="bg-tiktokDarkGray py-16 text-white border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-tr from-tiktokBlack to-gray-900 rounded-3xl p-8 border border-gray-800 flex flex-col md:flex-row items-center gap-8 shadow-xl">
+                <!-- ส่วนแสดงรูปภาพผู้พัฒนาที่อัปเดตใหม่ตามลิงก์ Google Drive ของผู้ใช้ -->
+                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-tiktokPink to-tiktokCyan flex items-center justify-center text-white text-3xl font-bold flex-shrink-0 overflow-hidden shadow-lg border-2 border-tiktokCyan/50">
+                    <img src="https://lh3.googleusercontent.com/d/1amqRMWn20qllrMNXCkvGCYV_XJr7mD8o" 
+                         alt="Muslim Yisamaeng" 
+                         class="w-full h-full object-cover" 
+                         onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/initials/svg?seed=Muslim%20Yisamaeng';">
+                </div>
+                <div class="space-y-4 text-center md:text-left">
+                    <div>
+                        <span class="text-xs text-tiktokCyan uppercase font-semibold tracking-wider">Web Developer & Creator</span>
+                        <h3 class="text-2xl font-bold mt-1 text-white">Muslim Yisamaeng</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-xl">
+                        ผู้พัฒนาเว็บไซต์คู่มือการสร้างรายได้ด้วยการปักตะกร้า TikTok ประจำปี 2026 ออกแบบมาเพื่อเพิ่มประสิทธิภาพการเรียนรู้ให้กับครีเอเตอร์และนายหน้าในไทยที่ต้องการสร้างอาชีพจากโลกออนไลน์อย่างถูกวิธี
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <span class="inline-flex items-center text-xs text-gray-400 bg-gray-800 px-3 py-1.5 rounded-full border border-gray-700">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5 mr-1 text-tiktokCyan"></i> Verified Responsive UI
+                        </span>
+                        <span class="inline-flex items-center text-xs text-gray-400 bg-gray-800 px-3 py-1.5 rounded-full border border-gray-700">
+                            <i data-lucide="code" class="w-3.5 h-3.5 mr-1 text-tiktokPink"></i> Tailwind CSS & Clean JS
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บและข้อมูลผู้พัฒนา (Footer) -->
+    <footer class="bg-tiktokBlack text-white border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 TikTok Shop Affiliate Guide. พัฒนาขึ้นด้วยความตั้งใจเพื่อการเรียนรู้
+            </p>
+            <p class="text-sm font-light text-gray-400">
+                ออกแบบ สรรค์สร้างโค้ด และดูแลระบบโดย: <span class="text-white font-semibold underline decoration-tiktokPink decoration-2">Muslim Yisamaeng</span>
+            </p>
+            <div class="flex justify-center space-x-4 pt-2">
+                <a href="#hero" class="text-gray-500 hover:text-tiktokCyan transition">เลื่อนขึ้นบนสุด</a>
+                <span class="text-gray-700">|</span>
+                <a href="#simulator" class="text-gray-500 hover:text-tiktokPink transition">ลองใช้โปรแกรมจำลอง</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับระบบ Interactive ทั้งหมดบนหน้าเว็บ -->
+    <script>
+        // เรียกใช้ฟังก์ชันแปลงไอคอน Lucide เป็น SVG
+        lucide.createIcons();
+
+        // --- ระบบเมนูบาร์บนมือถือ (Mobile Hamburger Menu) ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        // ปิดเมนูมือถือหลังจากกดลิงก์เสร็จสิ้น
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // --- ระบบเตรียมเช็คลิสต์ก่อนเริ่มงาน (Preparation Checklist) ---
+        const checks = [
+            document.getElementById('check-1'),
+            document.getElementById('check-2'),
+            document.getElementById('check-3'),
+            document.getElementById('check-4')
+        ];
+        const resultText = document.getElementById('checklist-result-text');
+        const progressBar = document.getElementById('checklist-progress-bar');
+
+        function toggleChecklist(index) {
+            const targetCheck = document.getElementById(`check-${index}`);
+            targetCheck.checked = !targetCheck.checked;
+            updateChecklistUI();
+        }
+
+        // ป้องกัน Event ซ้อนทับเมื่อผู้ใช้เลือกกดที่ช่อง Input ตรงๆ
+        checks.forEach((chk, i) => {
+            chk.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateChecklistUI();
+            });
+        });
+
+        function updateChecklistUI() {
+            const checkedCount = checks.filter(c => c.checked).length;
+            const progressPercent = (checkedCount / checks.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            if (checkedCount === 0) {
+                resultText.textContent = "กำลังดำเนินการตรวจสอบ (0/4)";
+                resultText.className = "text-xl font-bold text-tiktokCyan";
+            } else if (checkedCount < 4) {
+                resultText.textContent = `ดีมาก! ใกล้จะพร้อมแล้ว (${checkedCount}/4)`;
+                resultText.className = "text-xl font-bold text-yellow-400";
+            } else {
+                resultText.textContent = "บัญชีคุณพร้อม 100% ลุยได้เลย! (4/4)";
+                resultText.className = "text-xl font-bold text-emerald-400";
+            }
+        }
+
+        // --- ระบบสเต็ปการปักตะกร้าจำลอง (Simulator System) ---
+        let simAddedProduct = false;
+
+        function setSimStep(step) {
+            // ซ่อนหน้าจอจำลองทั้งหมดก่อน
+            document.getElementById('screen-content-1').classList.add('hidden');
+            document.getElementById('screen-content-2').classList.add('hidden');
+            document.getElementById('screen-content-3').classList.add('hidden');
+            document.getElementById('screen-content-4').classList.add('hidden');
+
+            // ลบสีไฮไลท์ปุ่มคอนโทรลออกทั้งหมด
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                btn.className = "w-full text-left p-5 rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-200";
+                const numSpan = btn.querySelector('.step-number-span') || btn.querySelector('span');
+                numSpan.className = "w-8 h-8 rounded-full bg-gray-300 text-gray-700 font-bold flex items-center justify-center";
+            }
+
+            // แสดงหน้าจอจำลองที่สอดคล้องกับขั้นตอนปัจจุบัน
+            document.getElementById(`screen-content-${step}`).classList.remove('hidden');
+
+            // ทำไฮไลท์ปุ่มคอนโทรลที่ถูกเลือก
+            const activeBtn = document.getElementById(`step-btn-${step}`);
+            activeBtn.className = "w-full text-left p-5 rounded-2xl border-2 border-tiktokPink bg-white shadow-md transition-all duration-200";
+            const activeNumSpan = activeBtn.querySelector('span');
+            activeNumSpan.className = "w-8 h-8 rounded-full bg-tiktokPink text-white font-bold flex items-center justify-center";
+        }
+
+        // ฟังก์ชันเมื่อผู้ใช้กดเพิ่มสินค้าในขั้นตอนที่ 1
+        function addSimProduct() {
+            simAddedProduct = true;
+            const addBtn = document.getElementById('sim-add-btn');
+            addBtn.textContent = "✓ เพิ่มแล้ว";
+            addBtn.className = "text-[11px] font-bold bg-emerald-500 px-2.5 py-1 rounded-full text-white";
+            
+            // สลับข้ามไปสเต็ปที่ 2 ทันทีหลังจากรอสักครู่เพื่อความสนุก
+            setTimeout(() => {
+                setSimStep(2);
+            }, 600);
+        }
+
+        // ฟังก์ชันเมื่อผู้ใช้กดลิงก์ในขั้นตอนที่ 2
+        function clickAddLinkSim() {
+            if (!simAddedProduct) {
+                // แจ้งเตือนสั้นๆ บนโทรศัพท์ถ้าผู้ใช้ยังไม่ได้เลือกสินค้า
+                alert('กรุณากดเพิ่มสินค้าในขั้นตอนที่ 1 ก่อนครับเพื่อความสมจริง!');
+                setSimStep(1);
+                return;
+            }
+            setSimStep(3);
+        }
+
+        // ฟังก์ชันเมื่อผู้ใช้กดยืนยันปักตะกร้าสินค้าในขั้นตอนที่ 3
+        function confirmProductSim() {
+            setSimStep(4);
+        }
+
+        // --- ระบบคำนวณรายได้แบบสมจริง (Income Calculator System) ---
+        function calculateAffiliateIncome() {
+            const views = parseInt(document.getElementById('input-views').value);
+            const conversion = parseFloat(document.getElementById('input-conversion').value);
+            const price = parseInt(document.getElementById('input-price').value);
+            const commission = parseInt(document.getElementById('input-commission').value);
+
+            // แสดงค่าปัจจุบันบนฉลาก
+            document.getElementById('views-val-label').textContent = views.toLocaleString() + " วิว";
+            document.getElementById('conversion-val-label').textContent = conversion.toFixed(1) + "%";
+            document.getElementById('price-val-label').textContent = "฿" + price.toLocaleString();
+            document.getElementById('commission-val-label').textContent = commission + "%";
+
+            // สูตรคำนวณ:
+            // จำนวนคำสั่งซื้อ = ยอดวิว * (อัตรา conversion / 100)
+            const orders = Math.round(views * (conversion / 100));
+            // รายได้ = จำนวนคำสั่งซื้อ * ราคาสินค้า * (เปอร์เซ็นต์คอมมิชชัน / 100)
+            const income = orders * price * (commission / 100);
+
+            // แสดงผลลัพธ์จำลองแบบกระชับ
+            document.getElementById('calc-result-orders').textContent = orders.toLocaleString() + " ออเดอร์";
+            document.getElementById('calc-result-income').textContent = "฿" + income.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // เริ่มต้นคำนวณรายได้ครั้งแรกสุดทันทีเมื่อหน้าเว็บโหลดเสร็จ
+        calculateAffiliateIncome();
+
+        // --- ระบบความรู้ & การสืบค้นค้นหาปัญหา (Interactive FAQ Search) ---
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const icon = faqItem.querySelector('.faq-icon');
+
+            // ค้นหาสถานะปัจจุบัน
+            const isOpen = !answer.classList.contains('max-h-0');
+
+            // ปิดรายการ FAQ อื่นๆ ทั้งหมดก่อนเพื่อความเป็นมาตรฐานระเบียบสวยงาม
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(item => {
+                const ans = item.querySelector('.faq-answer');
+                const ic = item.querySelector('.faq-icon');
+                ans.classList.add('max-h-0');
+                ans.classList.add('border-transparent');
+                ic.classList.remove('rotate-45');
+                ic.setAttribute('data-lucide', 'plus');
+            });
+
+            // เปิด/ปิดเฉพาะตัวที่เลือกคลิกจริง
+            if (!isOpen) {
+                answer.classList.remove('max-h-0');
+                answer.classList.remove('border-transparent');
+                answer.classList.add('max-h-96'); // ตั้งค่าขยายสูงสุดสำหรับการรองรับสปริงเลย์เอาต์
+                icon.classList.add('rotate-45');
+            }
+            
+            // รีเฟรชไอคอน
+            lucide.createIcons();
+        }
+
+        function filterFAQs() {
+            const searchInput = document.getElementById('faq-search').value.toLowerCase().trim();
+            const faqItems = document.querySelectorAll('.faq-item');
+            let hasVisibleFAQ = false;
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+                if (question.includes(searchInput) || answer.includes(searchInput)) {
+                    item.style.display = "block";
+                    hasVisibleFAQ = true;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            // แสดงคำแจ้งเตือนกรณีค้นหาไม่พบรายการใดๆ
+            const noFaqAlert = document.getElementById('no-faq');
+            if (hasVisibleFAQ) {
+                noFaqAlert.classList.add('hidden');
+            } else {
+                noFaqAlert.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
